@@ -491,3 +491,30 @@ def test_invalid_settlement_config(monkeypatch, value):
 
     with pytest.raises(ValueError, match="SETTLEMENT_ENABLED"):
         load_settlement_config()
+
+
+def test_tiny_authorization_required_message():
+    result = {
+        "status": "error",
+        "reason": "tiny_authorization_required",
+    }
+
+    message = format_result_message(result)
+
+    assert "É necessário renovar a autorização do Tiny." in message
+    assert "Autorizar Tiny" in message
+    assert "Depois, envie novamente o comprovante." in message
+    assert "Nenhuma baixa foi realizada." in message
+    assert "O processamento não pôde ser concluído." not in message
+
+
+def test_other_errors_do_not_request_tiny_authorization():
+    result = {
+        "status": "error",
+        "reason": "accounts_fetch_failed",
+    }
+
+    message = format_result_message(result)
+
+    assert message == "❌ O processamento não pôde ser concluído."
+    assert "Autorizar Tiny" not in message
