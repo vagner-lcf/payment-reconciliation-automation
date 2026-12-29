@@ -6,6 +6,14 @@ Projeto em Python desenvolvido a partir de uma necessidade operacional real: con
 
 A solução integra extração de dados de comprovantes, regras determinísticas de conciliação, API do Tiny/Olist ERP e persistência local para reduzir conferências repetitivas e controlar o risco de processamento duplicado.
 
+## Destaques
+
+- Em produção em um cliente real desde 26/10/2026
+- 202 testes automatizados
+- Validado com um lote de 62 comprovantes históricos reais
+- Python, API v3 do Tiny/Olist (OAuth 2.0), Google Cloud Vision, SQLite/SQLAlchemy, Telegram
+- As decisões de baixa seguem regras explícitas e determinísticas, não um modelo de IA
+
 > **Estado atual — 28/10/2026:** o MVP está concluído e em produção desde 26/10/2026, quando foi realizada a primeira baixa financeira real pelo Telegram, com autorização da responsável financeira. Em 28/10/2026, foram implantadas melhorias no tratamento de falhas de autenticação do Tiny e um atalho para reautorização pela própria usuária. **202 testes automatizados foram aprovados no computador da cliente**, e o novo procedimento de autorização foi validado.
 
 ## Funcionalidades implementadas
@@ -650,8 +658,8 @@ payment-reconciliation-automation/
 ├── scripts/
 │   └── windows/
 │       ├── start_bot.bat             # Inicializador com cabeçalho
-│       └── run_bot.ps1               # Controle de instância e execução
-|       └── authorize_tiny.bat        # Reautorização do Tiny
+│       ├── run_bot.ps1               # Controle de instância e execução
+│       └── authorize_tiny.bat        # Reautorização do Tiny
 ├── src/
 │   ├── main.py                       # Orquestração do processamento
 │   ├── telegram_bot.py               # Interface operacional Telegram
@@ -687,8 +695,6 @@ O arquivo `bot.lock`, gerado durante a execução pelo controlador Windows, tamb
 O escopo acordado do MVP foi entregue. A operação diária continua sujeita aos controles financeiros normais: conferir resultados inconclusivos no Tiny, resolver manualmente casos não elegíveis, preservar o histórico SQLite e manter acesso e cópias de segurança adequados. As responsabilidades por manutenção e backups devem permanecer claras; isso é cuidado operacional contínuo, não desenvolvimento pendente do MVP.
 
 Fila persistente, Redis, Celery, múltiplas instâncias, monitoramento sofisticado, dashboards e novas integrações não são requisitos do MVP entregue. Melhorias futuras serão avaliadas se exceções recorrentes ou novas necessidades do negócio as justificarem.
-
-A eventual publicação deste repositório como case profissional continua dependendo de revisão de confidencialidade e autorização apropriada. Esta documentação registra a autorização da cliente para a operação implantada; **não** constitui autorização genérica para habilitar baixas financeiras em outros ambientes.
 
 ---
 

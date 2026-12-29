@@ -6,6 +6,14 @@ A Python project developed to address a real operational need: reviewing payment
 
 The solution combines receipt data extraction, deterministic reconciliation rules, Tiny/Olist ERP API integration, and local persistence to reduce repetitive manual checks and mitigate the risk of duplicate processing.
 
+## Highlights
+
+- In production at a real client since October 26, 2026
+- 202 automated tests
+- Validated with a batch of 62 real historical receipts
+- Python, Tiny/Olist API v3 (OAuth 2.0), Google Cloud Vision, SQLite/SQLAlchemy, Telegram
+- Settlement decisions follow explicit, deterministic rules, not an AI model
+
 > **Current status — October 28, 2026:** the MVP has been in production since October 26, 2026, when the first authorized financial settlement was completed through Telegram. On October 28, improvements to Tiny authentication failure handling and a user-operated reauthorization shortcut were deployed. **202 automated tests passed on the client's computer**, and the new authorization procedure was validated.
 
 ## Implemented Features
@@ -653,8 +661,8 @@ payment-reconciliation-automation/
 ├── scripts/
 │   └── windows/
 │       ├── start_bot.bat             # Startup script with application header
-│       |── run_bot.ps1               # Instance control and execution
-|       └── authorize_tiny.bat        # Tiny reauthorization
+│       ├── run_bot.ps1               # Instance control and execution
+│       └── authorize_tiny.bat        # Tiny reauthorization
 ├── src/
 │   ├── main.py                       # Processing orchestration
 │   ├── telegram_bot.py               # Telegram operational interface
@@ -690,8 +698,6 @@ The `bot.lock` file, generated at runtime by the Windows controller, is also ign
 The MVP's agreed scope is delivered. Day-to-day operation remains subject to normal financial controls: verify inconclusive outcomes in Tiny, resolve ineligible cases manually, preserve the local SQLite history, and maintain appropriate access and backups. Responsibilities for ongoing maintenance and backup routines should be kept clear; this is operational stewardship, not unfinished development scope.
 
 Persistent queues, Redis, Celery, multiple instances, sophisticated monitoring, dashboards, and new integrations are not requirements of the delivered MVP. Future improvements will be evaluated if recurring operational exceptions or additional business needs justify them.
-
-Any publication of this repository as a professional case study remains subject to confidentiality review and appropriate authorization. This documentation records the client's authorization for the deployed operation; it is **not** general authorization to enable financial settlements in other environments.
 
 ---
 
